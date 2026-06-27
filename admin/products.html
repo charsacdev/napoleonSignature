@@ -73,15 +73,16 @@
 
     <!-- Table -->
     <div class="card" style="overflow:hidden">
-      <div style="overflow-x:auto">
-        <table class="dt">
+      <!-- Table scrolls horizontally inside the card — page never breaks -->
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%">
+        <table class="dt" style="min-width:680px;width:100%">
           <thead><tr>
-            <th onclick="dtSort('title')">Product ↕</th>
-            <th onclick="dtSort('category')">Category ↕</th>
-            <th onclick="dtSort('price')">Price ↕</th>
-            <th>Sizes</th>
-            <th>Badge</th>
-            <th>Actions</th>
+            <th onclick="dtSort('title')" style="min-width:200px">Product ↕</th>
+            <th onclick="dtSort('category')" style="min-width:130px">Category ↕</th>
+            <th onclick="dtSort('price')" style="min-width:110px">Price ↕</th>
+            <th style="min-width:120px">Sizes</th>
+            <th style="min-width:80px">Badge</th>
+            <th style="min-width:130px">Actions</th>
           </tr></thead>
           <tbody id="dt-body"></tbody>
         </table>

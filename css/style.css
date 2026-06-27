@@ -470,6 +470,9 @@ select.form-input option { background: var(--bg-card); }
 .nav-link:hover { background: var(--gold-bg); color: var(--gold); border-color: var(--border-gold); }
 .nav-link.active { background: var(--gold-bg); color: var(--gold); border-color: var(--border-gold); font-weight: 700; }
 
+/* ── Admin main never overflows page ─────────────────────────────────────── */
+.admin-main { overflow-x: hidden; }
+
 /* ── DataTable ─────────────────────────────────────────────────────────────── */
 .dt { width: 100%; border-collapse: collapse; }
 .dt th { background: var(--bg); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
