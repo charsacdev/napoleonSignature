@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Settings — Napoleon Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>(function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('ns_theme')||'light'); })();</script>
+</head>
+<body>
+<div class="admin-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adm-sidebar">
+    <div style="padding:24px 16px 16px">
+      <div style="margin-bottom:28px;padding:0 6px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--text)">Napoleon</div>
+        <div style="font-size:0.48rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);font-weight:700">Admin Portal</div>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:2px">
+        <a href="index.html"      class="nav-link">📊 &nbsp;Dashboard</a>
+        <a href="products.html"   class="nav-link">📦 &nbsp;Products</a>
+        <a href="categories.html" class="nav-link">🏷️ &nbsp;Categories</a>
+        <a href="profile.html"    class="nav-link active">⚙️ &nbsp;Settings</a>
+      </nav>
+    </div>
+    <div style="padding:16px;border-top:1px solid var(--border);margin-top:auto">
+      <a href="../index.html" class="nav-link" style="font-size:0.82rem">🛍️ View Store</a>
+      <button onclick="adminLogout()" style="display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid transparent;color:#dc2626;font-size:0.82rem;font-family:'DM Sans',sans-serif;cursor:pointer">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+    <div class="offcanvas-overlay" id="adm-overlay" onclick="document.getElementById('adm-sidebar').classList.remove('open');this.classList.remove('open')"></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" onclick="document.getElementById('adm-sidebar').classList.add('open');document.getElementById('adm-overlay').classList.add('open')">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--text)">Profile & Settings</h1>
+          <p style="color:var(--text-muted);font-size:0.82rem;margin-top:2px">Configure your store information</p>
+        </div>
+      </div>
+      <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div style="max-width:600px;display:flex;flex-direction:column;gap:20px">
+
+      <!-- Store Info -->
+      <div class="card" style="padding:28px">
+        <h2 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+          🏪 Store Information
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="form-group">
+            <label class="form-label">Store Name</label>
+            <input class="form-input" id="p-name" placeholder="Napoleon Signature">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tagline</label>
+            <input class="form-input" id="p-tag" placeholder="Elegance Redefined">
+          </div>
+        </div>
+      </div>
+
+      <!-- WhatsApp & Delivery -->
+      <div class="card" style="padding:28px">
+        <h2 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+          📱 WhatsApp & Delivery
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number (with country code)</label>
+            <input class="form-input" id="p-wa" type="tel" placeholder="+2348012345678">
+            <p style="font-size:0.72rem;color:var(--text-muted);margin-top:5px">
+              All customer orders will be sent to this WhatsApp number. Include +234 for Nigeria.
+            </p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Fee (₦)</label>
+            <input class="form-input" id="p-fee" type="number" min="0" step="100" placeholder="5000">
+            <p style="font-size:0.72rem;color:var(--text-muted);margin-top:5px">
+              Orders above ₦100,000 get free delivery automatically.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="card" style="padding:28px">
+        <h2 style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+          🔐 Security
+        </h2>
+        <div class="form-group">
+          <label class="form-label">Change Admin Passcode</label>
+          <input class="form-input" id="p-pass" type="password" placeholder="Leave blank to keep current">
+          <p style="font-size:0.72rem;color:var(--text-muted);margin-top:5px">
+            Default passcode is <strong>1234</strong>. Change it to something secure.
+          </p>
+        </div>
+      </div>
+
+      <button class="btn-gold" onclick="save()" style="padding:14px;font-size:0.95rem;justify-content:center">
+        Save All Settings
+      </button>
+    </div>
+  </main>
+</div>
+
+<script src="../js/seed-data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  requireAdmin();
+  initTheme();
+  NS.init();
+
+  // Load current settings
+  const s = NS.settings();
+  document.getElementById('p-name').value = s.storeName    || CONFIG.storeName;
+  document.getElementById('p-tag').value  = s.tagline      || CONFIG.tagline;
+  document.getElementById('p-wa').value   = s.whatsappNumber || CONFIG.whatsappNumber;
+  document.getElementById('p-fee').value  = s.deliveryFee  ?? CONFIG.deliveryFee;
+
+  function save() {
+    const cur  = NS.settings();
+    cur.storeName      = document.getElementById('p-name').value.trim() || CONFIG.storeName;
+    cur.tagline        = document.getElementById('p-tag').value.trim()  || CONFIG.tagline;
+    cur.whatsappNumber = document.getElementById('p-wa').value.trim()   || CONFIG.whatsappNumber;
+    cur.deliveryFee    = parseFloat(document.getElementById('p-fee').value) || CONFIG.deliveryFee;
+    const np = document.getElementById('p-pass').value.trim();
+    if (np) cur.adminPasscode = np;
+    NS.setSettings(cur);
+    toast('Settings saved successfully!');
+    document.getElementById('p-pass').value = '';
+  }
+</script>
+</body>
+</html>

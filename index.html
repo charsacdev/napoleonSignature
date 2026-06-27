@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Napoleon Signature — Elegance Redefined</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>(function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('ns_theme')||'light'); })();</script>
+  <style>
+    /* Inline mobile fixes for header */
+    @media(max-width:768px){
+      .hdr-about { display:none !important; }
+      .cat-dropdown-btn { min-width:130px; font-size:0.8rem; padding:8px 10px; }
+    }
+    @media(max-width:420px){
+      .cat-dropdown-btn { min-width:110px; font-size:0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ═════════════════════════════════════════════ -->
+<header class="site-header">
+  <div style="max-width:1440px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px;height:64px">
+
+    <!-- Logo -->
+    <a href="index.html" style="text-decoration:none;flex-shrink:0;line-height:1.1">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--text)">Napoleon</div>
+      <div style="font-size:0.45rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold)">Signature</div>
+    </a>
+
+    <div style="width:1px;height:26px;background:var(--border);flex-shrink:0"></div>
+
+    <!-- Category Dropdown -->
+    <div class="cat-dropdown-wrap" id="cat-dd-wrap">
+      <button class="cat-dropdown-btn" id="cat-dd-btn" onclick="toggleCatDD()">
+        <span id="cat-dd-label">✦ All</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" id="cat-dd-arrow" style="transition:transform 0.2s;opacity:0.5">
+          <path d="M5 7L1 3h8z"/>
+        </svg>
+      </button>
+      <div class="cat-dropdown-panel" id="cat-dd-panel">
+        <div class="cat-dropdown-item active" data-cat="all" onclick="pickCat(this,'✦','All Products')">
+          <span>✦</span><span>All Products</span><span class="cnt" id="cnt-all">0</span>
+        </div>
+        <div id="cat-dd-list"></div>
+      </div>
+    </div>
+
+    <div style="flex:1;min-width:0"></div>
+
+    <!-- Desktop: About link -->
+    <a href="about.html" class="hdr-about"
+       style="text-decoration:none;font-size:0.82rem;font-weight:500;color:var(--text-muted);white-space:nowrap;
+              padding:7px 12px;border:1.5px solid var(--border);border-radius:9px;transition:all 0.2s"
+       onmouseover="this.style.color='var(--gold)';this.style.borderColor='var(--gold)'"
+       onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)'">
+      About
+    </a>
+
+    <!-- Theme -->
+    <button class="theme-btn" onclick="toggleTheme()" style="flex-shrink:0">🌙</button>
+
+    <!-- Cart -->
+    <a href="cart.html" class="cart-btn" style="text-decoration:none;white-space:nowrap;flex-shrink:0">
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--text);flex-shrink:0">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      <span style="color:var(--text);font-size:0.875rem;font-weight:600" class="hdr-about">Cart</span>
+      <span class="cart-badge">0</span>
+    </a>
+  </div>
+</header>
+
+<!-- ══════════════════ HERO CAROUSEL ══════════════════════════════════════ -->
+<section class="hero-carousel" id="hero">
+
+  <!-- Slide 1: Typewriter — elegant male fashion model -->
+  <div class="hero-slide active" id="slide-0"
+       style="background-image:url('https://images.stockcake.com/public/d/0/b/d0b436a2-fe9a-4543-80bc-18aa737df30d_large/fashion-runway-model-stockcake.jpg')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. Lagos · Nigeria · 2020</p>
+      <h1 class="hero-title typewriter-cursor" id="tw-el" style="min-height:1.15em"></h1>
+      <p class="hero-sub" id="tw-sub" style="opacity:0;transition:opacity 1s 0.2s">Where every garment tells a story of excellence and distinction.</p>
+      <div id="tw-btns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity 0.8s">
+        <button class="btn-gold" onclick="scrollToShop()" style="padding:12px 28px;font-size:0.95rem">Shop Collection</button>
+        <a href="about.html" style="padding:12px 22px;font-size:0.95rem;text-decoration:none;color:#fff;border:1.5px solid rgba(255,255,255,0.45);border-radius:10px;font-weight:600;background:rgba(255,255,255,0.08);transition:all 0.2s">Our Story</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide" id="slide-1"
+       style="background-image:url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1400&q=80')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Collection — 2025</p>
+      <h1 class="hero-title"><em>Elegance</em><br>Redefined</h1>
+      <p class="hero-sub">Premium menswear for the man who refuses to blend in.</p>
+      <button class="btn-gold" onclick="pickCatByName('Suits & Menswear');scrollToShop()" style="padding:12px 28px">Shop Suits</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide" id="slide-2"
+       style="background-image:url('https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1400&q=80')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Craftsmanship · Quality · Style</p>
+      <h1 class="hero-title">Dressed for the<br><em>Extraordinary</em></h1>
+      <p class="hero-sub">From tailored suits to curated streetwear — a complete world of distinction.</p>
+      <button class="btn-gold" onclick="scrollToShop()" style="padding:12px 28px">Explore All</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="hero-slide" id="slide-3"
+       style="background-image:url('https://www.stylerave.com/wp-content/uploads/2025/08/tyga.jpg')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Lagos · Abuja · Port Harcourt · Nationwide</p>
+      <h1 class="hero-title">Style Without<br><em>Compromise</em></h1>
+      <p class="hero-sub">Fast delivery across Nigeria. Order in minutes via WhatsApp.</p>
+      <a href="cart.html" class="btn-gold" style="padding:12px 28px;text-decoration:none">Order Now</a>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+    <button class="hero-dot" onclick="goSlide(3)"></button>
+  </div>
+</section>
+
+<!-- ══════════════════ SHOP SECTION ══════════════════════════════════════ -->
+<div id="shop-section" style="display:flex;max-width:1440px;margin:0 auto;min-height:80vh">
+
+  <!-- Off-canvas overlay -->
+  <div class="offcanvas-overlay" id="mob-overlay" onclick="closeSidebar()"></div>
+
+  <!-- Category Sidebar -->
+  <aside class="cat-sidebar" id="cat-sidebar">
+    <!-- Mobile close header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)">
+      <span style="font-size:0.85rem;font-weight:700;color:var(--text)">Categories</span>
+      <button onclick="closeSidebar()"
+              style="background:transparent;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted);line-height:1;padding:4px">✕</button>
+    </div>
+    <div style="padding:16px 0">
+      <div id="cat-sidebar-list"></div>
+    </div>
+    <div style="padding:14px 20px;border-top:1px solid var(--border)">
+      <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px">Sort By</p>
+      <select onchange="sortProducts(this.value)"
+              style="width:100%;background:var(--bg);border:1.5px solid var(--border);color:var(--text);
+                     padding:9px 12px;border-radius:8px;font-size:0.82rem;outline:none;cursor:pointer;font-family:'DM Sans',sans-serif">
+        <option value="default">Default</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name-asc">Name: A → Z</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- Product Area -->
+  <main style="flex:1;padding:24px 16px;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--text);line-height:1.2" id="grid-heading">All Products</h2>
+        <p id="product-count" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px"></p>
+      </div>
+      <!-- Mobile filter button -->
+      <button onclick="openSidebar()"
+              style="display:none;align-items:center;gap:7px;padding:9px 14px;background:var(--bg-surface);
+                     border:1.5px solid var(--border);border-radius:9px;font-size:0.82rem;font-weight:600;
+                     cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif"
+              id="mob-filter-btn">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M7 12h10M10 18h4"/>
+        </svg>
+        Filter
+      </button>
+    </div>
+
+    <div id="product-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px"></div>
+  </main>
+</div>
+
+<!-- ══════════════════ MODAL ═════════════════════════════════════════════ -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box" id="modal-body" style="overflow:hidden"></div>
+</div>
+
+<!-- ══════════════════ FOOTER ════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <!-- Brand -->
+    <div>
+      <div class="footer-brand-name">Napoleon Signature</div>
+      <div class="footer-tagline">Elegance Redefined · Est. 2020</div>
+      <p class="footer-about">Napoleon Signature is a premium Nigerian menswear brand built on the belief that every man deserves to feel extraordinary. From hand-crafted suits to curated streetwear, each piece reflects an unwavering commitment to quality, fit, and elegance.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="#" class="social-btn" title="X / Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="social-btn" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="#" class="social-btn" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Shop -->
+    <div>
+      <div class="footer-col-title">Quick Shop</div>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Suits & Menswear');scrollToShop()">Suits & Menswear</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Jeans');scrollToShop()">Jeans</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Shirts');scrollToShop()">Shirts</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Shoes & Footwear');scrollToShop()">Shoes & Footwear</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Jackets & Coats');scrollToShop()">Jackets & Coats</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Accessories');scrollToShop()">Accessories</a>
+      <a class="footer-link" href="#" onclick="event.preventDefault();pickCatByName('Sportswear');scrollToShop()">Sportswear</a>
+    </div>
+    <!-- Info -->
+    <div>
+      <div class="footer-col-title">Information</div>
+      <a class="footer-link" href="about.html">About Us</a>
+      <a class="footer-link" href="about.html#delivery">Delivery Policy</a>
+      <a class="footer-link" href="about.html#returns">Returns & Exchanges</a>
+      <a class="footer-link" href="about.html#sizing">Size Guide</a>
+      <a class="footer-link" href="cart.html">Shopping Cart</a>
+      <a class="footer-link" href="admin/login.html">Admin Login</a>
+    </div>
+    <!-- Contact -->
+    <div>
+      <div class="footer-col-title">Contact & Locations</div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📍</span>
+        <div>
+          <strong style="color:#c8bfa8;display:block;margin-bottom:2px">Head Office</strong>
+          15 Admiralty Way, Lekki Phase 1<br>Lagos, Nigeria
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📱</span>
+        <div>
+          <strong style="color:#c8bfa8;display:block;margin-bottom:2px">WhatsApp Orders</strong>
+          +234 800 000 0000<br>
+          <span style="font-size:0.75rem;opacity:0.7">Mon – Sat · 9am – 7pm</span>
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">✈️</span>
+        <div>
+          <strong style="color:#c8bfa8;display:block;margin-bottom:2px">We Deliver To</strong>
+          Lagos · Abuja · PH · Ibadan<br>Kano · Enugu + Nationwide
+        </div>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-icon">📧</span>
+        <div>hello@napoleonsignature.com</div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.06)">
+    <div class="footer-bottom">
+      <p class="footer-bottom-text">© 2025 Napoleon Signature. All rights reserved. Made in Nigeria 🇳🇬</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ Scripts ═══════════════════════════════════════════════════════════ -->
+<script src="js/seed-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/store.js"></script>
+<script>
+  initTheme();
+  initStore();
+
+  // ── Sidebar helpers ────────────────────────────────────────────
+  function openSidebar()  {
+    document.getElementById('cat-sidebar').classList.add('open');
+    document.getElementById('mob-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    document.getElementById('cat-sidebar').classList.remove('open');
+    document.getElementById('mob-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Category dropdown ──────────────────────────────────────────
+  function buildCatDropdown() {
+    const cats  = NS.categories();
+    const prods = NS.products();
+    document.getElementById('cnt-all').textContent = prods.length;
+    document.getElementById('cat-dd-list').innerHTML = cats.map(c => {
+      const cnt = prods.filter(p => p.category === c.name).length;
+      return `<div class="cat-dropdown-item" data-cat="${c.name}" onclick="pickCat(this,'${c.icon}','${c.name}')">
+        <span>${c.icon}</span><span>${c.name}</span><span class="cnt">${cnt}</span>
+      </div>`;
+    }).join('');
+  }
+  buildCatDropdown();
+
+  function toggleCatDD() {
+    const open  = document.getElementById('cat-dd-panel').classList.toggle('open');
+    document.getElementById('cat-dd-btn').classList.toggle('open', open);
+    document.getElementById('cat-dd-arrow').style.transform = open ? 'rotate(180deg)' : '';
+  }
+
+  function pickCat(el, icon, name) {
+    icon = icon || el.querySelector('span:first-child').textContent;
+    name = name || el.querySelector('span:nth-child(2)').textContent;
+    const cat = el.dataset.cat;
+
+    document.getElementById('cat-dd-label').textContent = cat === 'all' ? '✦ All' : icon + ' ' + (name.length > 10 ? name.slice(0,10)+'…' : name);
+    document.querySelectorAll('.cat-dropdown-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.cat-item').forEach(i => i.classList.toggle('active', i.dataset.cat === cat));
+
+    _activecat = cat;
+    document.getElementById('grid-heading').textContent = cat === 'all' ? 'All Products' : name;
+    renderGrid();
+
+    // Close dropdown
+    document.getElementById('cat-dd-panel').classList.remove('open');
+    document.getElementById('cat-dd-btn').classList.remove('open');
+    document.getElementById('cat-dd-arrow').style.transform = '';
+    closeSidebar();
+  }
+
+  function pickCatByName(name) {
+    const item = document.querySelector(`.cat-dropdown-item[data-cat="${name}"]`);
+    if (item) pickCat(item);
+    else { _activecat = name; document.getElementById('grid-heading').textContent = name; renderGrid(); }
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener('click', e => {
+    if (!document.getElementById('cat-dd-wrap').contains(e.target)) {
+      document.getElementById('cat-dd-panel').classList.remove('open');
+      document.getElementById('cat-dd-btn').classList.remove('open');
+      document.getElementById('cat-dd-arrow').style.transform = '';
+    }
+  });
+
+  // ── Hero Carousel ──────────────────────────────────────────────
+  let curSlide = 0;
+  const TOTAL  = 4;
+  let heroTimer;
+
+  function goSlide(n) {
+    document.getElementById(`slide-${curSlide}`).classList.remove('active');
+    document.querySelectorAll('.hero-dot')[curSlide].classList.remove('active');
+    curSlide = n;
+    document.getElementById(`slide-${curSlide}`).classList.add('active');
+    document.querySelectorAll('.hero-dot')[curSlide].classList.add('active');
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => goSlide((curSlide + 1) % TOTAL), 6000);
+  }
+
+  // ── Typewriter ─────────────────────────────────────────────────
+  setTimeout(() => {
+    const el   = document.getElementById('tw-el');
+    const text = 'Welcome to Napoleon Signature';
+    let i = 0;
+    el.textContent = '';
+    const t = setInterval(() => {
+      el.textContent += text[i++];
+      if (i >= text.length) {
+        clearInterval(t);
+        el.classList.remove('typewriter-cursor');
+        document.getElementById('tw-sub').style.opacity  = '1';
+        document.getElementById('tw-btns').style.opacity = '1';
+        setTimeout(() => { heroTimer = setInterval(() => goSlide((curSlide+1)%TOTAL), 6000); }, 3500);
+      }
+    }, 70);
+  }, 500);
+
+  function scrollToShop() {
+    document.getElementById('shop-section').scrollIntoView({ behavior:'smooth' });
+  }
+
+  // ── Responsive: show/hide filter button ───────────────────────
+  function onResize() {
+    const mob = window.innerWidth < 900;
+    document.getElementById('mob-filter-btn').style.display = mob ? 'flex' : 'none';
+    if (!mob) closeSidebar();
+  }
+  onResize();
+  window.addEventListener('resize', onResize);
+</script>
+</body>
+</html>

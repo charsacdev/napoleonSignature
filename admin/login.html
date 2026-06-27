@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Login — Napoleon Signature</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>(function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('ns_theme')||'light'); })();</script>
+</head>
+<body style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+             background:radial-gradient(ellipse 70% 60% at 50% 0%, var(--gold-bg) 0%, var(--bg) 70%)">
+
+<div style="width:100%;max-width:400px">
+  <!-- Logo -->
+  <div style="text-align:center;margin-bottom:32px">
+    <div class="serif" style="font-size:1.8rem;font-weight:700;color:var(--text)">Napoleon</div>
+    <div style="font-size:0.6rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold)">Signature Admin</div>
+  </div>
+
+  <!-- Card -->
+  <div class="card" style="padding:36px">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:2.4rem;margin-bottom:12px">🔐</div>
+      <h1 style="font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:6px">Welcome Back</h1>
+      <p style="font-size:0.85rem;color:var(--text-muted)">Enter your admin passcode to continue</p>
+    </div>
+
+    <div class="form-group" style="margin-bottom:20px">
+      <label class="form-label">Passcode</label>
+      <input class="form-input" id="passcode" type="password"
+             placeholder="••••••••" style="text-align:center;font-size:1.2rem;letter-spacing:0.2em">
+    </div>
+
+    <p id="err-msg" style="display:none;color:#dc2626;font-size:0.8rem;text-align:center;margin-bottom:14px;font-weight:600"></p>
+
+    <button class="btn-gold" onclick="login()" style="width:100%;padding:14px;font-size:0.95rem;justify-content:center">
+      Unlock Panel
+    </button>
+
+    <div style="margin-top:20px;text-align:center">
+      <a href="../index.html" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none">← Back to Store</a>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-top:16px">
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+</div>
+
+<script src="../js/seed-data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+  initTheme();
+  NS.init();
+
+  // Already logged in? Go to dashboard
+  if (adminAuthed()) location.href = 'index.html';
+
+  function login() {
+    const val  = document.getElementById('passcode').value;
+    const cfg  = NS.settings();
+    const correct = cfg.adminPasscode || CONFIG.adminPasscode;
+    if (val === correct) {
+      sessionStorage.setItem('ns_admin', '1');
+      location.href = 'index.html';
+    } else {
+      const err = document.getElementById('err-msg');
+      err.textContent = 'Incorrect passcode. Please try again.';
+      err.style.display = 'block';
+      document.getElementById('passcode').value = '';
+      document.getElementById('passcode').focus();
+    }
+  }
+
+  document.getElementById('passcode').addEventListener('keydown', e => {
+    if (e.key === 'Enter') login();
+    document.getElementById('err-msg').style.display = 'none';
+  });
+</script>
+</body>
+</html>
